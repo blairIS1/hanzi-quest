@@ -5,7 +5,7 @@ import { recordCorrect, recordWrong } from "./mastery";
 import InkBuddy from "./InkBuddy";
 import { sfxCorrect, sfxWrong, sfxTap } from "./sfx";
 import { speak, stopSpeaking } from "./speak";
-import Confetti from "./Confetti";
+import InkSplash from "./InkSplash";
 import ProgressBar from "./ProgressBar";
 
 const ROUNDS = 8;
@@ -30,7 +30,7 @@ export default function MatchPicture({ onComplete }: { onComplete: (data: Traini
   if (done) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen gap-6 p-8 fade-in">
-        <Confetti active />
+        <InkSplash active />
         <InkBuddy mood="celebrate" size={120} />
         <h2 className="text-3xl font-bold">🎉 太棒了！</h2>
         <button className="btn btn-success mt-4" onClick={() => { sfxTap(); stopSpeaking(); onComplete(training); }}>
@@ -63,13 +63,13 @@ export default function MatchPicture({ onComplete }: { onComplete: (data: Traini
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen gap-5 p-8 fade-in">
-      <Confetti active={showConfetti} />
+      <InkSplash active={showConfetti} />
       <h2 className="text-3xl font-bold">🖼️ 看字认图</h2>
       <InkBuddy mood={mood} size={80} />
       <p className="opacity-70 text-center">Look at the character, tap the picture!</p>
       <ProgressBar value={idx + 1} total={items.length} />
 
-      <div className="text-8xl font-bold my-2" style={{ color: "var(--accent)" }}>{item.char}</div>
+      <div className="text-8xl font-bold my-2 hanzi-display">{item.char}</div>
 
       <button className="btn text-lg" style={{ background: "rgba(255,255,255,0.1)" }}
         onClick={() => speak(`char_${item.char}.mp3`)}>

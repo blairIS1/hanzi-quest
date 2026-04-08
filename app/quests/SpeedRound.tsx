@@ -5,7 +5,7 @@ import { recordCorrect, recordWrong } from "./mastery";
 import InkBuddy from "./InkBuddy";
 import { sfxCorrect, sfxWrong, sfxTap, sfxCelebrate } from "./sfx";
 import { speak, stopSpeaking } from "./speak";
-import Confetti from "./Confetti";
+import InkSplash from "./InkSplash";
 import ProgressBar from "./ProgressBar";
 
 const ROUNDS = 8;
@@ -49,7 +49,7 @@ export default function SpeedRound({ onComplete }: { onComplete: () => void }) {
   if (done) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen gap-6 p-8 fade-in">
-        <Confetti active />
+        <InkSplash active />
         <InkBuddy mood="celebrate" size={120} />
         <h2 className="text-3xl font-bold">⚡ 速度大师！</h2>
         <p className="text-xl">{score}/{items.length} 正确！</p>
@@ -82,7 +82,7 @@ export default function SpeedRound({ onComplete }: { onComplete: () => void }) {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen gap-5 p-8 fade-in">
-      <Confetti active={showConfetti} />
+      <InkSplash active={showConfetti} />
       <h2 className="text-3xl font-bold">⚡ 速度挑战</h2>
       <InkBuddy mood={mood} size={80} />
       <ProgressBar value={idx + 1} total={items.length} />
@@ -106,7 +106,7 @@ export default function SpeedRound({ onComplete }: { onComplete: () => void }) {
       {!feedback && (
         <div className="grid grid-cols-2 gap-3 fade-in">
           {choices.map((c) => (
-            <button key={c.char} className="btn text-5xl"
+            <button key={c.char} className="btn text-5xl hanzi-display"
               style={{ background: "var(--card)", minWidth: 100, minHeight: 80 }}
               onClick={() => { sfxTap(); pick(c); }}>
               {c.char}

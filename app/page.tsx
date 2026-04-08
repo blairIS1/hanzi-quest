@@ -24,12 +24,19 @@ export default function Home() {
   const [eyeBreak, setEyeBreak] = useState(false);
   const [eyeCountdown, setEyeCountdown] = useState(20);
   const [stats, setStats] = useState({ new_: 0, learning: 0, familiar: 0, mastered: 0 });
+  const [currentLevel, setCurrentLevel] = useState(1);
+
+  // Set data-level on body for CSS theming
+  useEffect(() => {
+    document.body.setAttribute("data-level", String(currentLevel));
+  }, [currentLevel]);
 
   // Refresh stats whenever we return to menu
   useEffect(() => {
     if (phase === "menu" || phase === "levels") {
       const allChars = HANZI.map((h) => h.char);
       setStats(masteryStats(allChars));
+      setCurrentLevel(getMaxUnlockedLevel());
     }
   }, [phase]);
 

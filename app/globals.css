@@ -1,18 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #1a0f1e;
-  --card: #2d1a35;
-  --accent: #e879f9;
+  /* Default: Level 1 朱砂 red theme */
+  --bg: #1a0f0e;
+  --bg-end: #0f0a14;
+  --card: #2d1a18;
+  --accent: #ff461f;
   --success: #4ade80;
   --warn: #fbbf24;
-  --text: #fdf4ff;
+  --text: #fef2f0;
 }
 
+/* Chinese traditional color themes per level */
+[data-level="1"] { --bg: #1a0f0e; --bg-end: #0f0a14; --card: #2d1a18; --accent: #ff461f; --text: #fef2f0; }
+[data-level="2"] { --bg: #0e1a12; --bg-end: #0a140f; --card: #1a2d1e; --accent: #789262; --text: #f0fef4; }
+[data-level="3"] { --bg: #0a0f1a; --bg-end: #060a14; --card: #142040; --accent: #2e7caf; --text: #e8f4fe; }
+[data-level="4"] { --bg: #1a170e; --bg-end: #14100a; --card: #2d2818; --accent: #f2be45; --text: #fefaed; }
+[data-level="5"] { --bg: #160e1a; --bg-end: #0e0814; --card: #2a1835; --accent: #b06ccc; --text: #f8f0fe; }
+
 body {
-  background: var(--bg);
+  background: linear-gradient(160deg, var(--bg) 0%, var(--bg-end) 100%);
   color: var(--text);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: "ZCOOL KuaiLe", system-ui, -apple-system, sans-serif;
   min-height: 100dvh;
   overflow-x: hidden;
   font-size: 20px;
@@ -62,3 +71,10 @@ body {
 .readable-text { cursor: pointer; position: relative; }
 .readable-text .read-icon { font-size: 0.5em; opacity: 0.3; vertical-align: middle; margin-left: 4px; transition: opacity 0.2s; }
 .readable-text:hover .read-icon, .readable-text:active .read-icon { opacity: 1; }
+
+/* Hanzi display — extra large, uses the KuaiLe font */
+.hanzi-display {
+  font-family: "ZCOOL KuaiLe", serif;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
